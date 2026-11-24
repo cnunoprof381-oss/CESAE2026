@@ -79,7 +79,7 @@ public class Ex09 {
         Scanner input = new Scanner(System.in);
         boolean musicaDoArtistaCerto=false;
 
-        System.out.print("Select the genre you wish to look for: ");
+        System.out.print("Select the artist you wish to look for: ");
         String opcao = input.nextLine();
         for(int i = 0; i < a.length; i++){
             for(int j = 0; j < a[0].length; j++){
@@ -96,9 +96,55 @@ public class Ex09 {
         }
     }
 
+    public static void getMusic(String[][] a){
+        Scanner sc = new Scanner(System.in);
+        boolean musicExists = false;
+        System.out.print("Input the title of the song: ");
+        String input = sc.nextLine();
+        for(int i = 0; i < a.length; i++){
+            for(int j = 0; j < a[0].length; j++){
+                if(input.equalsIgnoreCase(a[i][0])){
+                    System.out.print(a[i][j] + " ");
+                    musicExists = true;
+                }
+            }
+            if(musicExists){
+                System.out.println();
+                musicExists = false;
+            }
+        }
+    }
+
     public static void main(String[] args) {
-        String[][] music = getInfo("src/Files/exercicio_09.csv");
-        getCategory(music);
-        getArtist(music);
+        Scanner input = new Scanner(System.in);
+        String[][] music = getInfo("FichaPratica07/Files/exercicio_09.csv");
+        boolean exit = false;
+        int option = -1;
+        do{
+            while(option == -1){
+                System.out.println("Select an option: 1. Get Music by Category. 2. Get Music by Artist. 3. Get Music by Title. 4. Exit.");
+                option = input.nextInt();
+                if(option < 1 || option > 4){
+                    option = -1;
+                    System.out.println("Input a valid option.");
+                }
+            }
+            switch (option){
+                case 1:
+                    getCategory(music);
+                    break;
+                case 2:
+                    getArtist(music);
+                    break;
+                case 3:
+                    getMusic(music);
+                    break;
+                case 4:
+                    exit = true;
+                    break;
+            }
+            option = -1;
+        }while(!exit);
+        System.out.println("Thank you for using this program!");
     }
 }

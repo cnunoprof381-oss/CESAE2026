@@ -8,7 +8,7 @@ public class Ex07 {
     public static void main(String[] args) {
         try{
 
-            File file = new File("src/Files/exercicio_07.txt");
+            File file = new File("FichaPratica07/Files/exercicio_07.txt");
             Scanner sc = new Scanner(file);
             int lineNum = 0;
             int wordNum = 0;

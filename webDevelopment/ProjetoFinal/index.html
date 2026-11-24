@@ -1,19 +1,65 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <meta charset="utf-8">
-        <link rel="stylesheet" href="Styles/style.css">
-        <script src="scripts\script.js" defer></script>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Início | Kora Tech</title>
+        <meta name="description" content="Kora Tech — escola de cursos de tecnologia.">
+        <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Conexão prévia com Google Fonts para melhorar desempenho -->
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet"><!-- fontes -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link href="../css/global.css" rel="stylesheet"> <!-- folha de estilo -->
     </head>
-    <body>
-        <header>
-        </header>
+    <body class="d-flex flex-column min-vh-100">
+    <header>
+            <nav class="navbar navbar-expand-lg fixed-top site-nav" aria-label="Navegação principal">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html"><span class="brand-mark">&lt;/&gt;</span> Kora Tech</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><span class="navbar-toggler-icon"></span></button>
+                <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                <li class="nav-item"><a class="nav-link active" href="home.html" aria-current="page">Início</a></li>
+                <li class="nav-item"><a class="nav-link" href="catalogue.html">Cursos</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">Sobre</a></li>
+                <li class="nav-item"><a class="nav-link" href="news.html">Notícias</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contacto</a></li>
+                <li class="nav-item"><a class="nav-link" href="faq.html">Perguntas Frequentes</a></li>
+                <li class="nav-item ms-lg-2 my-2 my-lg-0"><button type="button" id="themeToggle" class="btn btn-outline-secondary btn-sm rounded-pill px-3" aria-label="Alternar modo escuro">🌙 Escuro</button></li>
+                </ul>
+                </div>
+            </div>
+            </nav>
+    </header>
         <main>
-            <h1 id="titlePage">Welcome to my page!!!:></h1>
-            <p id="paragrafoMessage">O meu primeiro script de Javascript</p>
+            <section id="perguntasFrequentes">
+                <div >
+
+                </div>
+            </section>
         </main>
-        <footer>
-        </footer>
-        <script src="scripts\script.js"></script>
+         <footer class="site-footer py-5 mt-5">
+            <div class="container">
+            <div class="row g-4">
+                <section class="col-12 col-md-5"><h2 class="h5 fw-bold">Kora Tech</h2><p class="text-body-secondary mb-0">Escola de cursos de tecnologia. </p></section>
+                <nav class="col-6 col-md-3" aria-label="Páginas"><h2 class="h6 fw-bold">Páginas</h2>
+                    <ul class="list-unstyled">
+                        <li><a class="link-secondary text-decoration-none" href="home.html">Início</a></li>
+                        <li><a class="link-secondary text-decoration-none" href="catalogue.html">Cursos</a></li>
+                        <li><a class="link-secondary text-decoration-none" href="about.html">Sobre</a></li>
+                        <li><a class="link-secondary text-decoration-none" href="news.html">Notícias</a></li>
+                        <li><a class="link-secondary text-decoration-none" href="contact.html">Contacto</a></li>
+                        <li><a class="link-secondary text-decoration-none" href="faq.html">Perguntas Frequentes</a></li>
+                    </ul>
+                </nav>
+                <section class="col-6 col-md-4"><h2 class="h6 fw-bold">Redes sociais</h2><ul class="list-unstyled d-flex flex-wrap gap-3">
+                <li><a class="link-secondary" href="https://instagram.com" target="_blank" rel="noopener">Instagram</a></li>
+                <li><a class="link-secondary" href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a class="link-secondary" href="https://github.com" target="_blank" rel="noopener">GitHub</a></li></ul></section>
+            </div>
+                <p class="text-center text-body-secondary small mt-4 mb-0">© 2026 Kora Tech. Todos os direitos reservados.</p>
+            </div>
+  </footer>
+          <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+          <script src="js/home.js"></script>
     </body>
 </html>

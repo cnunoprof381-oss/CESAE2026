@@ -7,7 +7,7 @@ import java.util.Scanner;
 public class Ex08 {
     public static void main(String[] args){
         try{
-            File file = new File("src/Files/exercicio_08.csv");
+            File file = new File("FichaPratica07/Files/exercicio_08.csv");
             Scanner sc = new Scanner(file);
             sc.nextLine();
             double qtd, valor, total = 0;
