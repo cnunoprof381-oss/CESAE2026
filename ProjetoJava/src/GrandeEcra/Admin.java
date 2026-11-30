@@ -2,6 +2,7 @@ package GrandeEcra;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.PrintWriter;
 import java.util.Scanner;
 
 import static GrandeEcra.Functions.*;
@@ -253,11 +254,130 @@ public class Admin {
 
     }
 
-    public static void topFilms(){
+    public static void topFilms() throws FileNotFoundException {
+        Scanner input = new Scanner(System.in);
+        double maior = -1;
+        String[][] tickets = storeInMatriz("files/GrandeEcra_Bilhetes.csv");
+        String[][] ranking = new String[fileGetLineNum("files/GrandeEcra_Bilhetes.csv", true)][2];
+        String[][] topThree = new String[3][2];
+        topThree[0][0] = "a";
+        topThree[1][0] = "b";
+        topThree[2][0] = "c";
+        String currentFilm = "";
+        int temp = -1;
+        double totalVendido = 0;
+        for(int i = 0; i < tickets.length; i++){
+            currentFilm = tickets[i][5];
+            for(int j = 0; j < tickets.length; j++){
+                if(tickets[j][5].equalsIgnoreCase(currentFilm)){
+                    totalVendido += Double.parseDouble(tickets[j][10]);
+                }
 
+            }
+
+            boolean alreadyExists = false;
+
+            for(int k = 0; k < ranking.length; k++){
+                if(currentFilm.equalsIgnoreCase(ranking[k][0])){
+                    alreadyExists = true;
+                }
+            }
+
+            if(!alreadyExists){
+                ranking[i][0] = currentFilm;
+                ranking[i][1] = Double.toString(totalVendido);
+            }
+            totalVendido = 0;
+        }
+        int counter = 0;
+        while(counter < 3){
+            for(int i = 0; i < ranking.length; i++){
+                if(ranking[i][0] != null){
+                    if(Double.parseDouble(ranking[i][1]) > maior){
+                        maior = Double.parseDouble(ranking[i][1]);
+                        temp = i;
+                    }
+                }
+            }
+            topThree[counter][0] = ranking[temp][0];
+            topThree[counter][1] = Double.toString(maior);
+            ranking[temp][1] = "-1";
+            maior = 0;
+            counter++;
+        }
+        String[][] films = storeInMatriz("files/GrandeEcra_Filmes.csv");
+        for(int i = 0; i < topThree.length; i++){
+            for(int j = 0; j < films.length; j++){
+                if(topThree[i][0].equalsIgnoreCase(films[j][1])){
+                    for(int k = 0; k < films[0].length; k++){
+                        System.out.print(films[j][k] + " ");
+                    }
+                    System.out.print(" Total Vendido: " + topThree[i][1] + "€");
+                }
+            }
+            System.out.println();
+        }
+        System.out.println("Pressione enter para continuar.");
+        input.nextLine();
+        clearScreen();
     }
 
-    public static void resetSala(){
+    public static void resetSala() throws FileNotFoundException {
+        Scanner input = new Scanner(System.in);
+        int opcao = -1;
+        boolean exit = false;
+        do {
+            System.out.println("Selecione a sala:\n1. Sala Mar.\n2. Sala Sol.\n3. Sala Terra.\n0. Voltar");
+            opcao = input.nextInt();
+            String path = "", name = "";
+            switch (opcao) {
+                case 1:
+                    path = "files/Sala_Mar.csv";
+                    name = "Mar";
+                    break;
+                case 2:
+                    path = "files/Sala_Sol.csv";
+                    name = "Sol";
+                    break;
+                case 3:
+                    path = "files/Sala_Terra.csv";
+                    name = "Terra";
+                    break;
+                default:
+                    exit = true;
+            }
+            if(!exit){
 
+                String[][] sala = storeInMatriz(path);
+                System.out.println("Confirma a reposição da lotação? 1. Sim; 2. Não");
+                int confirmation = input.nextInt(), freed = 0, total = 0;
+                if(confirmation == 1){
+                    for(int i = 0; i < sala.length; i++){
+                        for(int j = 0; j < sala[0].length; j++){
+                            if(sala[i][j].equalsIgnoreCase("1")){
+                                sala[i][j] = "0";
+                                freed += 1;
+                            }
+                            total += 1;
+                        }
+                    }
+                    File file = new File(path);
+                    PrintWriter printWriter = new PrintWriter(file);
+                    for(int i = 0; i < sala.length; i++){
+                        for(int j = 0; j < sala[0].length; j++){
+                            printWriter.print(sala[i][j] + ";");
+                        }
+                        printWriter.println();
+                    }
+                    printWriter.close();
+                    System.out.println("Lugares liberados: " + freed);
+                    System.out.println("Sala " + name + " " + total + " lugares disponiveis de " + total);
+                    System.out.println("Quer resetar outra sala? 1 - Sim; 2 - Não" );
+                    opcao = input.nextInt();
+                    if(opcao == 2) exit = true;
+                    clearScreen();
+                }
+            }
+        }while(!exit);
     }
 }
