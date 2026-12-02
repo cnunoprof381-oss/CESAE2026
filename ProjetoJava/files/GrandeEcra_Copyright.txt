@@ -3,7 +3,7 @@
 +----------------------------------------------------------------------------+
 |                                                                            |
 |                             DESENVOLVIDO POR:                              |
-|                                Vitor Santos                                |
+|                                Nuno Correia                                |
 |                                                                            |
 |                     Software Developer - CESAE Digital                     |
 |                       Programacao Estruturada - Java                       |

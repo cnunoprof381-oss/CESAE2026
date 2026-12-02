@@ -7,6 +7,7 @@ import static GrandeEcra.Admin.adminCheck;
 import static GrandeEcra.Admin.*;
 import static GrandeEcra.Cliente.*;
 import static GrandeEcra.Functions.clearScreen;
+import static GrandeEcra.Functions.readDisplayContent;
 
 public class GrandeEcra {
     public static void main(String[] args) throws FileNotFoundException {
@@ -32,6 +33,6 @@ public class GrandeEcra {
                     System.out.println("That's not a valid option!!");
             }
         }while(!exit);
-        
+        readDisplayContent("files/GrandeEcra_Copyright.txt");
     }
 }

@@ -7,7 +7,11 @@ import java.util.Scanner;
 
 import static GrandeEcra.Functions.*;
 
+
 public class Admin {
+    /**
+     * Metodo responsável pela autenticação de admin.
+     */
     public static void adminCheck() throws FileNotFoundException {
         Scanner input = new Scanner(System.in);
         boolean isAdmin = false;
@@ -46,7 +50,9 @@ public class Admin {
             clearScreen();
         }
     }
-
+    /**
+     * Metodo responsável pelo menu do admin. Simplesmente chama os metodos dependendo da opção que o user escolher.
+     */
     public static void adminMenu() throws FileNotFoundException {
         Scanner input = new Scanner(System.in);
         int option = -1;
@@ -85,6 +91,9 @@ public class Admin {
         }while(option != 0);
     }
 
+    /**
+     * Metodo responsável pela consulta dos ficheiros. Usa readDisplayContent imprimir na consola o ficheiro que o user escolhe através de um menu switch case.
+     */
     public static void consultarFicheiros() throws FileNotFoundException {
         Scanner input = new Scanner(System.in);
         int option = -1;
@@ -173,6 +182,9 @@ public class Admin {
         clearScreen();
     }
 
+    /**
+     * Metodo que percorre o ficheiro de bilhetes inteiro e encontra qual o filme que vendou mais, o total de bilhetes vendidos e a media vendida.
+     */
     public static void estaticasVendas() throws FileNotFoundException {
         Scanner input = new Scanner(System.in);
 
@@ -191,6 +203,9 @@ public class Admin {
 
     }
 
+    /**
+     * Metodo que permite o user escolher um sala e imprimir o numero de vendas dessa.
+     */
     public static void receitaSala() throws FileNotFoundException {
 
         Scanner input = new Scanner(System.in);
@@ -226,6 +241,9 @@ public class Admin {
 
     }
 
+    /**
+     * Metodo que permite o utilizador pesquisar um filme e obter toda a informação sobre ele, incluindo o numero de vendas
+     */
     public static void receitaFilms() throws FileNotFoundException {
         Scanner input = new Scanner(System.in);
         String[][] tickets = storeInMatriz("files/GrandeEcra_Bilhetes.csv");
@@ -253,7 +271,9 @@ public class Admin {
         }while(!exit);
 
     }
-
+    /**
+     * Metodo que encontra os top 3 filmes mais vendidos.
+     */
     public static void topFilms() throws FileNotFoundException {
         Scanner input = new Scanner(System.in);
         double maior = -1;
@@ -267,7 +287,7 @@ public class Admin {
             currentFilm = tickets[i][5];
             for(int j = 0; j < tickets.length; j++){
                 if(tickets[j][5].equalsIgnoreCase(currentFilm)){
-                    totalVendido += Double.parseDouble(tickets[j][10]);
+                    totalVendido += Double.parseDouble(tickets[j][10]); // Esta parte podia estar muito melhor.
                 }
 
             }
@@ -275,8 +295,8 @@ public class Admin {
             boolean alreadyExists = false;
 
             for(int k = 0; k < ranking.length; k++){
-                if(currentFilm.equalsIgnoreCase(ranking[k][0])){
-                    alreadyExists = true;
+                if(currentFilm.equalsIgnoreCase(ranking[k][0])){ // verifica se o filme ja existe no array. Podia estar antes do calculo do total vendido
+                    alreadyExists = true;                        // Contudo tou com receio de mexer nesta catastrofe.
                 }
             }
 
@@ -291,14 +311,14 @@ public class Admin {
             for(int i = 0; i < ranking.length; i++){
                 if(ranking[i][0] != null){
                     if(Double.parseDouble(ranking[i][1]) > maior){
-                        maior = Double.parseDouble(ranking[i][1]);
+                        maior = Double.parseDouble(ranking[i][1]); // encontra os 3 maiores valores com o counter a servir de limite
                         temp = i;
                     }
                 }
             }
             topThree[counter][0] = ranking[temp][0];
             topThree[counter][1] = Double.toString(maior);
-            ranking[temp][1] = "-1";
+            ranking[temp][1] = "-1"; // troca o valor para -1 assim permitindo verificar qual é o seguinte valor maior.
             maior = 0;
             counter++;
         }
@@ -318,6 +338,9 @@ public class Admin {
         input.nextLine();
         clearScreen();
     }
+    /**
+     * Metodo que troca todos os valores "1" das salas para "0". Imprime o numero de lugares libertados e numero total de lugares na sala.
+     */
 
     public static void resetSala() throws FileNotFoundException {
         Scanner input = new Scanner(System.in);

@@ -6,6 +6,11 @@ import java.util.Scanner;
 
 public class Functions {
 
+    /**
+     * Metodo para encontrar o numero de linhas de um ficheiro.
+     * @param path localização do ficheiro
+     * @param avancarCabecalho determina se é necessário avançar o cabeçalho de um ficheiro .csv
+     */
     public static int fileGetLineNum(String path, boolean avancarCabecalho){
         try{
             File file = new File(path);
@@ -26,6 +31,11 @@ public class Functions {
         }
     }
 
+    /**
+     * Metodo para encontrar o numero de colunas de uma linha de um ficheiro .csv usando o metodo split de uma string para armazenar um linha de um ficheiro num array de strings..
+     * @param path localização do ficheiro
+     * @param separador determina o regex usado no metodo split.
+     */
     public static int fileGetColumn(String path, String separador){
         try{
             File file = new File(path);
@@ -44,6 +54,10 @@ public class Functions {
         }
     }
 
+    /**
+     * Metodo para inserir um ficheiro inteiro dentro de uma matriz de strings.
+     * @param path localização do ficheiro
+     */
     public static String[][] storeInMatriz(String path) throws FileNotFoundException {
 
             File file = new File(path);
@@ -73,6 +87,10 @@ public class Functions {
             return matriz;
     }
 
+    /**
+     * Metodo para demonstrar um ficheiro na consola
+     * @param path localização do ficheiro
+     */
     public static void readDisplayContent(String path) throws FileNotFoundException {
         File file = new File(path);
         Scanner sc = new Scanner(file);
@@ -82,6 +100,9 @@ public class Functions {
             System.out.println(line);
         }
     }
+    /**
+     * Metodo que "limpa" a consola utilizando um ciclo for para fazer um println 50 vezes.
+     */
     public static void clearScreen(){
         for(int i = 0; i < 50; i++){
             System.out.println();
