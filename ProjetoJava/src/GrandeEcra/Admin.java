@@ -260,9 +260,6 @@ public class Admin {
         String[][] tickets = storeInMatriz("files/GrandeEcra_Bilhetes.csv");
         String[][] ranking = new String[fileGetLineNum("files/GrandeEcra_Bilhetes.csv", true)][2];
         String[][] topThree = new String[3][2];
-        topThree[0][0] = "a";
-        topThree[1][0] = "b";
-        topThree[2][0] = "c";
         String currentFilm = "";
         int temp = -1;
         double totalVendido = 0;
