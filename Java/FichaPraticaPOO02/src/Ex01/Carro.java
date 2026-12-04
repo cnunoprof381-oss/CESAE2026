@@ -7,6 +7,8 @@ public class Carro {
     private String cor;
     private String anoFabrico;
 
+    double consumoLitros100km;
+
     int idade;
 
     private Combustivel tipoCombustivel;
@@ -15,7 +17,7 @@ public class Carro {
 
     int cilindrada;
 
-    public Carro(String marca, String modelo, String cor, String anoFabrico, int cilindrada, int idade, Combustivel tipoCombustivel, int potencia) {
+    public Carro(String marca, String modelo, String cor, String anoFabrico, int cilindrada, int idade, Combustivel tipoCombustivel, int potencia, double consumoLitros100km) {
         this.marca = marca;
         this.modelo = modelo;
         this.cor = cor;
@@ -24,6 +26,7 @@ public class Carro {
         this.idade = idade;
         this.tipoCombustivel = tipoCombustivel;
         this.potencia = potencia;
+        this.consumoLitros100km = consumoLitros100km;
     }
     public Combustivel getTipoCombustivel() {
         return tipoCombustivel;
@@ -57,8 +60,6 @@ public class Carro {
         this.consumoLitros100km = consumoLitros100km;
     }
 
-    double consumoLitros100km;
-
     public void setCor(String cor) {
         this.cor = cor;
     }
@@ -82,7 +83,7 @@ public class Carro {
     public void isOn(){
         if(this.idade >= 30){
             switch (this.tipoCombustivel) {
-                case DIESAL ->
+                case DIESEL ->
                         System.out.println("Deita um pouco de fumo.... custa a pegar....O carro está ligado!!!!");
                 case GASOLINA, GPL -> System.out.println("Custa a pegar... O carro esta ligado!");
             }
@@ -102,4 +103,20 @@ public class Carro {
         else if(adversario.idade > this.idade) return adversario;
         else return null;
     }
+
+    public void exibirDetalhes(){
+        System.out.println(this.marca + " | " +
+                           this.modelo + " | " +
+                           this.cor + " | " +
+                           this.anoFabrico + " | " +
+                           this.potencia + " | " +
+                           this.cilindrada + " | " +
+                           this.tipoCombustivel + " | " +
+                           this.idade);
+    }
+
+    public void calcularConsumo(double distancia){
+        System.out.println((this.consumoLitros100km * distancia/ 100) + "L");
+    }
+
 }
